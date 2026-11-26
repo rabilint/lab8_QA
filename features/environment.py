@@ -1,3 +1,5 @@
+import os
+import shutil
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.chrome.service import Service
@@ -10,7 +12,14 @@ def before_scenario(context, scenario):
     options.add_argument("--no-sandbox")
     options.add_argument("--disable-dev-shm-usage")
 
-    service = Service(ChromeDriverManager().install())
+    chromium_bin = shutil.which("chromium") or shutil.which("chromium-browser")
+    chromedriver_bin = shutil.which("chromedriver")
+    if chromium_bin and chromedriver_bin:
+        options.binary_location = chromium_bin
+        service = Service(chromedriver_bin)
+    else:
+        service = Service(ChromeDriverManager().install())
+
     context.driver = webdriver.Chrome(service=service, options=options)
     context.driver.implicitly_wait(5)
 
