@@ -20,7 +20,7 @@ pipeline {
 
         stage('Static Code Analysis') {
             steps {
-                sh 'PYTHONPATH=. pylint --disable=C,R features/steps/'
+                sh 'pylint --source-roots=. --disable=C,R features/steps/'
             }
         }
 
