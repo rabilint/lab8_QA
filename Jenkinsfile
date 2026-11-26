@@ -12,16 +12,15 @@ pipeline {
             }
         }
 
-        stage('Static Code Analysis') {
-            steps {
-                sh 'pip install pylint --break-system-packages'
-                sh 'pylint --disable=C,R features/steps/'
-            }
-        }
-
         stage('Install Dependencies') {
             steps {
                 sh 'pip install -r requirements.txt --break-system-packages'
+            }
+        }
+
+        stage('Static Code Analysis') {
+            steps {
+                sh 'PYTHONPATH=. pylint --disable=C,R features/steps/'
             }
         }
 
