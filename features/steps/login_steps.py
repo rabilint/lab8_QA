@@ -1,4 +1,5 @@
-from behave import given, when, then  # pylint: disable=no-name-in-module
+# pylint: disable=no-name-in-module,not-callable
+from behave import given, when, then
 from pages.inventory_page import InventoryPage
 from pages.login_page import LoginPage
 
